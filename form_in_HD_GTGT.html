@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa đơn GTGT - BM01</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Control Panel -->
+    <div class="control-panel no-print">
+        <h3>Cấu hình in</h3>
+        <div class="control-group">
+            <label>Khổ giấy:</label>
+            <select id="paper-size">
+                <option value="A4">A4</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>Margin Top (mm):</label>
+            <input type="number" id="margin-top" value="20">
+        </div>
+        <div class="control-group">
+            <label>Margin Bottom (mm):</label>
+            <input type="number" id="margin-bottom" value="20">
+        </div>
+        <button id="btn-print" class="btn-primary">🖨️ In Hóa Đơn</button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Đang tải dữ liệu hóa đơn...</p>
+    </div>
+
+    <!-- Main Page Content -->
+    <div class="page-container" id="invoice">
+        <div class="page A4">
+
+            <!-- Header -->
+            <header class="invoice-header">
+                <div class="header-left">
+                    <div class="logo-placeholder">LOGO</div>
+                </div>
+                <div class="header-right">
+                    <h1>HÓA ĐƠN GTGT</h1>
+                    <p>Mẫu số: <em>BM01</em></p>
+                    <p>Ngày ...... tháng ...... năm 20......</p>
+                </div>
+            </header>
+
+            <!-- Company Info (Static for now, could be config) -->
+            <section class="company-info">
+                <h3>CÔNG TY TNHH ABC</h3>
+                <p>Địa chỉ: 123 Đường ABC, Quận XYZ, TP.HCM</p>
+                <p>Mã số thuế: 0123456789</p>
+            </section>
+
+            <!-- Customer Info -->
+            <section class="customer-info">
+                <div class="info-row">
+                    <span class="label">Mã đơn hàng:</span>
+                    <span class="value" id="ma_don_hang">---</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Tên khách hàng:</span>
+                    <span class="value" id="customer_name">---</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Mã số thuế:</span>
+                    <span class="value" id="tax_code">---</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Địa chỉ:</span>
+                    <span class="value" id="dia_chi">---</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Số điện thoại:</span>
+                    <span class="value" id="phone">---</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Email:</span>
+                    <span class="value" id="email">---</span>
+                </div>
+            </section>
+
+            <!-- Products Table -->
+            <section class="product-section">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">STT</th>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm</th>
+                            <th style="width: 80px;">Số lượng</th>
+                            <th style="width: 120px;">Đơn giá</th>
+                            <th style="width: 120px;">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list">
+                        <!-- Data will be inserted here -->
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5" class="text-right bold">Tổng tiền:</td>
+                            <td class="text-right bold" id="total-amount">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+
+            <!-- Signatures -->
+            <section class="signatures">
+                <div class="signature-block">
+                    <p class="bold">Người lập phiếu</p>
+                    <p class="italic">(Ký, họ tên)</p>
+                    <div class="signature-space"></div>
+                </div>
+                <div class="signature-block">
+                    <p class="bold">Kế toán trưởng</p>
+                    <p class="italic">(Ký, họ tên)</p>
+                    <div class="signature-space"></div>
+                </div>
+                <div class="signature-block">
+                    <p class="bold">Giám đốc</p>
+                    <p class="italic">(Ký, họ tên, đóng dấu)</p>
+                    <div class="signature-space"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
